@@ -1,0 +1,302 @@
+:root {
+  color-scheme: light dark;
+  --background: #0b0c10;
+  --foreground: #f5f5f5;
+  --muted: #1f2833;
+  --accent: #66fcf1;
+  --accent-foreground: #0b0c10;
+  --border: rgba(255, 255, 255, 0.08);
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #1f2833, #0b0c10 60%);
+  color: var(--foreground);
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  padding: 48px 24px 64px;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.container {
+  width: min(1200px, 100%);
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 960px) {
+  .container {
+    grid-template-columns: 420px 1fr;
+    align-items: start;
+  }
+}
+
+.card {
+  backdrop-filter: blur(14px);
+  background: rgba(16, 28, 45, 0.78);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 28px 60px -35px rgba(0, 0, 0, 0.65);
+}
+
+.card h1 {
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  margin: 0 0 12px;
+}
+
+.card p {
+  margin: 0 0 16px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+}
+
+.form-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.control {
+  display: grid;
+  gap: 6px;
+}
+
+.control label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.control input,
+.control textarea,
+.control select {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: rgba(11, 12, 16, 0.6);
+  color: inherit;
+  font: inherit;
+  padding: 12px 14px;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.control textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.control input:focus,
+.control textarea:focus,
+.control select:focus {
+  outline: none;
+  border-color: rgba(102, 252, 241, 0.65);
+  background: rgba(11, 12, 16, 0.78);
+  box-shadow: 0 0 0 1px rgba(102, 252, 241, 0.25);
+}
+
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.inline .control {
+  flex: 1 1 160px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  border: none;
+  padding: 12px 20px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: linear-gradient(135deg, #66fcf1, #45a29e);
+  color: var(--accent-foreground);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -16px rgba(102, 252, 241, 0.8);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: rgba(102, 252, 241, 0.16);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.preview {
+  display: grid;
+  gap: 16px;
+}
+
+.preview-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.preview textarea {
+  background: rgba(11, 12, 16, 0.6);
+  border: 1px solid rgba(102, 252, 241, 0.25);
+  border-radius: 12px;
+  color: inherit;
+  font: 0.95rem/1.6 "JetBrains Mono", "Menlo", "Consolas", monospace;
+  padding: 18px;
+  min-height: 520px;
+  white-space: pre-wrap;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.radio-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(11, 12, 16, 0.55);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: border 0.2s ease, transform 0.2s ease;
+}
+
+.radio-option input {
+  accent-color: #66fcf1;
+}
+
+.radio-option[data-active="true"] {
+  border-color: rgba(102, 252, 241, 0.35);
+  transform: translateY(-1px);
+}
+
+.calendar-preview {
+  display: grid;
+  gap: 12px;
+  border: 1px solid rgba(102, 252, 241, 0.2);
+  border-radius: 12px;
+  padding: 16px;
+  background: rgba(11, 12, 16, 0.45);
+}
+
+.calendar-preview h3 {
+  margin: 0;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.calendar-item {
+  background: rgba(15, 16, 20, 0.7);
+  border-radius: 10px;
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.calendar-item strong {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.calendar-item span {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.chip-input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(11, 12, 16, 0.6);
+  border: 1px solid transparent;
+}
+
+.chip-input input {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  min-width: 80px;
+  flex: 1;
+  padding: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(102, 252, 241, 0.2);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.8rem;
+}
+
+.chip button {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.section-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  margin: 20px 0;
+}
